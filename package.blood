@@ -1,4 +1,7 @@
 Package {
     name: "blood_pg"
     version: "0.2.0"
+    toolchain: "0.0.28"
+    entry: "blood_pg.main"
+    caps: []
 }

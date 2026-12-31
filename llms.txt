@@ -1,10 +1,11 @@
 # blood-pg
 
-> Blood PostgreSQL SQLSTATE classification examples. Independent community local candidate, not released.
+> Blood PostgreSQL SQLSTATE classification examples. Independent experimental community project.
 
 ## Reference
 - [README](README.md)
 - [Implementation](lib.blood)
+- [Manifest](package.blood)
 - [Agent skill](skills/blood-pg/SKILL.md)
 - [Security](SECURITY.md)
 
