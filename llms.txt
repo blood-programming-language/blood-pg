@@ -1,0 +1,12 @@
+# blood-pg
+
+> Blood PostgreSQL SQLSTATE classification examples. Independent community local candidate, not released.
+
+## Reference
+- [README](README.md)
+- [Implementation](lib.blood)
+- [Agent skill](skills/blood-pg/SKILL.md)
+- [Security](SECURITY.md)
+
+## Scope
+No database driver or network connection; use upstream pg.
