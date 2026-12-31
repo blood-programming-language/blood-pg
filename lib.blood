@@ -1,0 +1,23 @@
+namespace blood_pg
+
+/// SQLSTATE values that can justify a bounded transaction retry.
+/// Caller must roll back and restart the entire transaction.
+pub fn is_transaction_retryable(sqlstate: str) -> bool {
+    sqlstate == "40001" || sqlstate == "40P01"
+}
+
+pub fn is_constraint_violation(sqlstate: str) -> bool {
+    sqlstate.len() == 5 && sqlstate.starts_with("23")
+}
+
+test "retry classification" {
+    assert is_transaction_retryable("40001")
+    assert is_transaction_retryable("40P01")
+    assert !is_transaction_retryable("23505")
+    assert !is_transaction_retryable("08006")
+}
+test "constraint classification" {
+    assert is_constraint_violation("23505")
+    assert !is_constraint_violation("23")
+    assert !is_constraint_violation("40001")
+}
