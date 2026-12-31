@@ -1,0 +1,5 @@
+namespace blood_pg
+
+pub fn main() -> u8 {
+    if is_transaction_retryable("40001") && is_constraint_violation("23505") { 0 } else { 1 }
+}

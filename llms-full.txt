@@ -1,32 +1,55 @@
-# blood-pg technical context
+# blood-pg — Blood PostgreSQL SQLSTATE classification examples
 
-Blood PostgreSQL SQLSTATE classification examples
+**Blood PostgreSQL SQLSTATE classification examples.** Independent community project maintained by [@CodesbyFebin](https://github.com/CodesbyFebin). Part of the [Blood Programming Language organization](https://github.com/blood-programming-language), not an official upstream project.
 
-Status: local candidate.
-Verification: blood check && blood test && blood lint
+Status: experimental community project; Blood compiler 0.0.28. This v0.2.1 change is a review candidate until merged and CI passes.
 
-Scope: No database driver or network connection; use upstream pg.
+## Verify
 
-namespace blood_pg
+```sh
+blood check && blood test && blood lint
+```
 
-/// SQLSTATE values that can justify a bounded transaction retry.
-/// Caller must roll back and restart the entire transaction.
-pub fn is_transaction_retryable(sqlstate: str) -> bool {
-    sqlstate == "40001" || sqlstate == "40P01"
+
+
+## When to use
+
+| Question | Answer |
+|---|---|
+| What does this project do? | Blood PostgreSQL SQLSTATE classification examples. |
+| Where is the implementation? | [lib.blood](lib.blood). |
+| Is this production-ready? | No. No database driver or network connection; use upstream pg. |
+
+## Reference
+
+- [Agent instructions](skills/blood-pg/SKILL.md)
+- [Machine-readable index](llms.txt)
+- [Security policy](SECURITY.md)
+- [Upstream Blood](https://github.com/anomalyco/blood)
+- [Support the maintainer](https://github.com/sponsors/CodesbyFebin)
+
+MIT license; upstream vendored components keep their original notices.
+
+## Related projects
+
+- [Blood Programming Language community](https://github.com/blood-programming-language)
+- [Documentation](https://blood-programming-language.github.io/libraries/blood-pg/)
+- [blood-mcp](https://github.com/blood-programming-language/blood-mcp)
+- [blood-sandbox](https://github.com/blood-programming-language/blood-sandbox)
+
+## Blood toolchain
+
+Manifest: [package.blood](package.blood). Check with Blood 0.0.28: `blood check && blood test && blood lint`. The pinned shared CI also checks the build.
+[example.blood](example.blood) is a small Blood-domain example, not a native rewrite of the host-language tool.
+
+## Manifest
+
+```blood
+Package {
+    name: "blood_pg"
+    version: "0.2.0"
+    toolchain: "0.0.28"
+    entry: "blood_pg.main"
+    caps: []
 }
-
-pub fn is_constraint_violation(sqlstate: str) -> bool {
-    sqlstate.len() == 5 && sqlstate.starts_with("23")
-}
-
-test "retry classification" {
-    assert is_transaction_retryable("40001")
-    assert is_transaction_retryable("40P01")
-    assert !is_transaction_retryable("23505")
-    assert !is_transaction_retryable("08006")
-}
-test "constraint classification" {
-    assert is_constraint_violation("23505")
-    assert !is_constraint_violation("23")
-    assert !is_constraint_violation("40001")
-}
+```
